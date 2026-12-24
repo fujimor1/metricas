@@ -1,0 +1,16 @@
+# Sesiones de navegador (cookies de cuentas): NUNCA se suben
+data/*
+!data/.gitkeep
+# Resultados, logs y capturas (comentarios de personas reales, métricas)
+salida/
+logs/
+artifacts/
+reports/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+# Excel temporales de Office
+~$*

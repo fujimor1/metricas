@@ -1,0 +1,13 @@
+{
+  "statusCode": 0,
+  "statusMsg": "",
+  "itemInfo": {
+    "itemStruct": {
+      "id": "7716666295885909300",
+      "createTime": 1796676790,
+      "author": {"uniqueId": "hass.peru"},
+      "stats": {"diggCount": 6, "shareCount": 2, "commentCount": 0, "playCount": 266, "collectCount": "0"},
+      "statsV2": {"diggCount": "6", "shareCount": "2", "commentCount": "0", "playCount": "266", "collectCount": "0", "repostCount": "0"}
+    }
+  }
+}

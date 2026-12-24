@@ -1,0 +1,65 @@
+# Configuración de metricas-redes. Las rutas relativas se resuelven desde la carpeta del proyecto.
+
+[browser]
+# "chrome" usa tu Google Chrome instalado. "msedge" usa Edge. "" usa el Chromium propio de Playwright.
+channel = "chrome"
+# Para Brave (no es oficial en Playwright, pero funciona): pon aquí su .exe y deja channel = "".
+# executable_path = "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe"
+executable_path = ""
+headless = true
+# Perfil propio del programa: aquí quedarán guardadas las sesiones (cuenta secundaria) cuando hagan falta.
+profile_dir = "data/perfil-navegador"
+# Solo para el comando `comentarios` de Facebook (inicia sesión con: scripts\iniciar_sesion.py facebook).
+# No mezclar con el perfil de arriba: con sesión de Facebook las métricas salen mal.
+facebook_comments_profile_dir = "data/perfil-navegador-fb"
+# Igual para TikTok y LinkedIn (scripts\iniciar_sesion.py tiktok | linkedin).
+tiktok_comments_profile_dir = "data/perfil-navegador-tt"
+linkedin_comments_profile_dir = "data/perfil-navegador-li"
+locale = "es-PE"
+timezone = "America/Lima"
+timeout_ms = 45000
+# No descarga imágenes/video/fuentes: más rápido y menos huella. Si una plataforma se porta raro, ponlo en false.
+block_heavy_resources = true
+
+[pacing]
+min_s = 3.0
+max_s = 8.0
+
+[retry]
+max_attempts = 3
+backoff_s = 5.0
+backoff_factor = 2.0
+
+[safety]
+# Si la plataforma bloquea este número de links seguidos, se detiene la corrida para no empeorar la situación.
+max_consecutive_blocks = 3
+
+[excel]
+save_every = 10
+
+[paths]
+logs = "logs"
+reports = "salida"
+artifacts = "artifacts"
+history = "data/historial.jsonl"
+output_dir = "salida"
+
+[tiktok]
+# Cuánto esperar la respuesta de red /api/item/detail si el JSON incrustado no estuviera (estrategia de respaldo).
+network_wait_ms = 4000
+
+[facebook]
+# Qué va en la columna ME GUSTA:
+#   "total"     = todas las reacciones sumadas (lo que Facebook muestra como "45 reacciones").
+#   "like_only" = solo las de tipo "Me gusta"; las demás van a ME ENCANTA, ME IMPORTA, etc.
+likes_mode = "total"
+# Cuánto esperar a que la página pinte los contadores visibles.
+render_wait_ms = 8000
+
+[instagram]
+# Cuánto esperar a que aparezca el JSON del post en la página (sin sesión no hace falta más).
+render_wait_ms = 6000
+
+[linkedin]
+# Cuánto esperar a que aparezca el JSON-LD del post en la página pública.
+render_wait_ms = 6000

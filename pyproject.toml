@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rss-metricas-final"
+version = "1.0.0"
+description = "RSS.app -> publicaciones nuevas -> métricas y comentarios (FB, IG, TikTok, LinkedIn) -> Excel final."
+requires-python = ">=3.11"
+dependencies = ["playwright>=1.40", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
